@@ -1,0 +1,237 @@
+/* Estilos personalizados para el visualizador de autómatas */
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+}
+
+#visualization {
+  min-height: 600px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border: 2px dashed #dee2e6;
+  transition: all 0.3s ease;
+}
+
+#visualization.active {
+  border-color: #0d6efd;
+  background: white;
+}
+
+.node {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.node:hover {
+  transform: scale(1.1);
+}
+
+.node circle {
+  stroke-width: 2px;
+  transition: all 0.3s ease;
+}
+
+.node.initial circle {
+  stroke: #28a745;
+  stroke-width: 3px;
+}
+
+.node.accepting circle {
+  stroke: #dc3545;
+  stroke-width: 3px;
+}
+
+.node.initial.accepting circle {
+  stroke: #fd7e14;
+  stroke-width: 4px;
+}
+
+.node text {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: bold;
+  font-size: 16px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.link {
+  fill: none;
+  stroke: #6c757d;
+  stroke-width: 2px;
+  marker-end: url(#arrowhead);
+  transition: all 0.3s ease;
+}
+
+.link:hover {
+  stroke: #0d6efd;
+  stroke-width: 3px;
+}
+
+.link-label {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  fill: #495057;
+  background: white;
+  padding: 2px 4px;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.link-label-bg {
+  fill: white;
+  stroke: #dee2e6;
+  stroke-width: 1px;
+  rx: 3;
+  ry: 3;
+}
+
+/* Estilos para los controles de zoom */
+.zoom-controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1000;
+}
+
+/* Estilos para el área de errores */
+.error-message {
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  color: #721c24;
+  padding: 0.75rem;
+  border-radius: 0.375rem;
+  margin-top: 0.5rem;
+}
+
+.success-message {
+  background-color: #d1edff;
+  border: 1px solid #b8daff;
+  color: #004085;
+  padding: 0.75rem;
+  border-radius: 0.375rem;
+  margin-top: 0.5rem;
+}
+
+/* Estilos para el textarea de JSON */
+#transitionTable {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Estilos para los ejemplos */
+.example-item {
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.example-item:hover {
+  background-color: #f8f9fa;
+  border-color: #0d6efd;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.example-title {
+  font-weight: bold;
+  color: #495057;
+  margin-bottom: 0.5rem;
+}
+
+.example-description {
+  font-size: 0.875rem;
+  color: #6c757d;
+  font-family: "Courier New", monospace;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #visualization {
+    min-height: 450px; /* Un poco más alto en móviles también */
+  }
+
+  .container-fluid {
+    padding: 0.5rem;
+  }
+
+  .card-body {
+    padding: 1rem;
+  }
+
+  .node text {
+    font-size: 14px; /* Texto un poco más pequeño en móviles */
+  }
+
+  .link-label {
+    font-size: 12px; /* Etiquetas más pequeñas en móviles */
+  }
+}
+
+@media (min-width: 1200px) {
+  #visualization {
+    min-height: 700px; /* Aún más grande en pantallas grandes */
+  }
+}
+
+/* Estilos para indicadores de estado */
+.state-indicator {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 0.5rem;
+}
+
+.state-indicator.initial {
+  background-color: #28a745;
+}
+
+.state-indicator.accepting {
+  background-color: #dc3545;
+}
+
+.state-indicator.normal {
+  background-color: #6c757d;
+}
+
+/* Tooltip personalizado */
+.tooltip-custom {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tooltip-custom.show {
+  opacity: 1;
+}

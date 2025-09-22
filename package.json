@@ -1,0 +1,44 @@
+{
+  "name": "automata-visualizer",
+  "version": "1.0.0",
+  "description": "API para visualizar autómatas a partir de tablas de transición de estados",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc && npm run copy-frontend",
+    "build:watch": "tsc -w",
+    "copy-frontend": "copy \"dist\\public\\script.js\" \"public\\script.js\"",
+    "start": "node dist/server.js",
+    "start:ts": "ts-node server.ts",
+    "dev": "nodemon --exec ts-node server.ts",
+    "dev:js": "nodemon dist/server.js",
+    "clean": "rimraf dist",
+    "prebuild": "npm run clean"
+  },
+  "keywords": [
+    "automata",
+    "finite-state-machine",
+    "visualization",
+    "compiler"
+  ],
+  "author": "Santiago Muñoz",
+  "license": "MIT",
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/d3": "^7.4.3",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.5.0",
+    "nodemon": "^3.1.10",
+    "rimraf": "^6.0.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  },
+  "ts-node": {
+    "esm": false,
+    "experimentalSpecifierResolution": "node"
+  }
+}
